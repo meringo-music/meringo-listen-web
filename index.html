@@ -72,7 +72,7 @@
     {"@type":"Question","name":"Is there a subscription?","acceptedAnswer":{"@type":"Answer","text":"No. $14.99 once, then it's yours — after a 14-day free trial of the full app. If you reinstall or switch phones, your purchase restores automatically against your Google account. No ads, no premium tier behind a second purchase."}},
     {"@type":"Question","name":"Does Meringo Listen track me?","acceptedAnswer":{"@type":"Answer","text":"No analytics SDK, no ad SDK, and no listening data sent to anyone but your own server. Crash reports through Sentry are opt-in and off by default. With them on, Sentry also learns each time the app is opened and how long it stays open, to count crash-free sessions — no screens, taps, books or listening. Your server's name is taken out of a report's error messages before it leaves the device; the Privacy Policy lists what a report carries. Apart from Google Play's own billing library, which checks your purchase each time the app starts and sends Google technical records about the phone, your Audiobookshelf server and optional Sentry are the only outbound connections."}},
     {"@type":"Question","name":"How is this different from Smart AudioBook Player or Voice?","acceptedAnswer":{"@type":"Answer","text":"Smart AudioBook Player is a long-running local-files player. Voice is excellent, free and FOSS, deliberately minimal — with no EQ. Meringo Listen is the paid, premium-aesthetic option with a 64-bit voice EQ, per-narrator memory, and first-class Audiobookshelf. Different trade-offs; all three can exist."}},
-    {"@type":"Question","name":"Is it the official Audiobookshelf app?","acceptedAnswer":{"@type":"Answer","text":"No. Meringo Listen is an independent third-party client and is not affiliated with or endorsed by the Audiobookshelf project. The official client is free and will keep existing; this is a paid, native-Compose alternative for listeners who want a premium client. Your device talks directly to your server — nothing proxies through us."}},
+    {"@type":"Question","name":"Is it the official Audiobookshelf app?","acceptedAnswer":{"@type":"Answer","text":"No. Meringo Listen is an independent third-party client and is not affiliated with or endorsed by the Audiobookshelf project. The official client is free and will keep existing; this is a paid, native-Compose alternative for listeners who want a premium client. Your device talks directly to your server — nothing proxies through Meringo Labs."}},
     {"@type":"Question","name":"Can I stream from Dropbox, Google Drive, or OneDrive?","acceptedAnswer":{"@type":"Answer","text":"No. The source list is Audiobookshelf and local folders (via Android's Storage Access Framework)."}},
     {"@type":"Question","name":"Will there be an iOS version?","acceptedAnswer":{"@type":"Answer","text":"Not in the next twelve months. iOS Audiobookshelf listeners are already well served by Prologue, SoundLeaf, ShelfPlayer and AudioBooth. Meringo Listen is Android-first by deliberate choice."}},
     {"@type":"Question","name":"Does it work with Android Auto?","acceptedAnswer":{"@type":"Answer","text":"Yes — bookshelf browse and playback controls are wired through Android Auto, with chapter-aware transport. A double-press on a Bluetooth headset skips to the next chapter, not the next file."}},
@@ -109,10 +109,15 @@ p, li, dd { text-wrap: pretty; }
 .l-title { padding-block: 40px 44px; }
 .l-epigraph { margin: 28px 0 0; max-width: 30em; }
 .l-lead { margin-top: 26px; }
+.l-front { margin: 36px 0 0; max-width: 320px; }
+.l-front img { width: 100%; }
 .l-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 22px 0 0; }
 @media (min-width: 960px) {
   .l-title { padding-block: 72px 64px; }
-  .l-body { margin-left: 46%; }
+  .l-title > .h-wrap { display: grid; grid-template-columns: 46% minmax(0, 1fr); }
+  .l-title h1 { grid-column: 1 / -1; }
+  .l-body { grid-column: 2; }
+  .l-front { grid-column: 1; grid-row: 2; margin-top: 40px; }
   .l-epigraph { margin-top: 40px; }
 }
 
@@ -158,6 +163,7 @@ p, li, dd { text-wrap: pretty; }
 .l-legal { padding-block: var(--space-16); border-top: 1px solid var(--color-rule); }
 .l-legal .h-meta { margin: var(--space-2) 0 var(--space-8); }
 .l-legal .h-h3 { margin: var(--space-8) 0 var(--space-2); }
+.l-fold { margin-top: var(--space-6); max-width: var(--measure); }
 .l-legal p { margin: 0 0 1em; max-width: var(--measure); }
 .l-legal a, .l-faq a, .l-get a:not(.h-btn), .l-maker cite a { color: var(--color-text-0); text-decoration-color: var(--color-gold); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .l-legal a:hover, .l-faq a:hover, .l-get a:not(.h-btn):hover, .l-maker cite a:hover { color: var(--color-gold); }
@@ -197,9 +203,12 @@ p, li, dd { text-wrap: pretty; }
       <p class="h-lead l-lead">For people who own their books: local M4B and MP3, or your Audiobookshelf server. $14.99 once, after a 14-day free trial. Android 13 or newer.</p>
       <p class="l-act">
         <a class="h-btn cta-state-live" href="https://play.google.com/store/apps/details?id=app.meringo.listen&amp;referrer=utm_source%3Dmeringolisten.app%26utm_medium%3Dweb%26utm_campaign%3Dhome_hero">Get it on Google Play</a>
-        <span class="h-meta cta-state-live">On Google Play.</span>
       </p>
     </div>
+    <figure class="h-exhibit l-front">
+      <picture><source srcset="/assets/screens/player.webp" type="image/webp"><img src="/assets/screens/player.png" decoding="async" width="750" height="1107" alt="Meringo Listen’s player, 57 minutes into The Phantom of the Opera: the cover, the chapter line at chapter 4, Box Five, and buttons to skip 30 seconds or a chapter"></picture>
+      <figcaption class="h-stamp">The player, with a LibriVox recording of The Phantom of the Opera. The picture is from the 1911 edition.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -210,14 +219,14 @@ p, li, dd { text-wrap: pretty; }
 <nav class="h-wrap l-contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents, read aloud at 150 words a minute</h2>
   <ol class="h-contents">
-    <li><a href="#chapter-1"><span class="h-ch">Ch. 01</span><span class="h-title">The Shelf</span><span class="h-time">0:43</span></a></li>
-    <li><a href="#chapter-2"><span class="h-ch">Ch. 02</span><span class="h-title">Audiobookshelf</span><span class="h-time">0:40</span></a></li>
+    <li><a href="#chapter-1"><span class="h-ch">Ch. 01</span><span class="h-title">The Shelf</span><span class="h-time">0:44</span></a></li>
+    <li><a href="#chapter-2"><span class="h-ch">Ch. 02</span><span class="h-title">Audiobookshelf</span><span class="h-time">0:39</span></a></li>
     <li><a href="#chapter-3"><span class="h-ch">Ch. 03</span><span class="h-title">The voice EQ</span><span class="h-time">0:56</span></a></li>
     <li><a href="#chapter-4"><span class="h-ch">Ch. 04</span><span class="h-title">Per-narrator memory</span><span class="h-time">0:29</span></a></li>
     <li><a href="#chapter-5"><span class="h-ch">Ch. 05</span><span class="h-title">Speed</span><span class="h-time">0:31</span></a></li>
-    <li><a href="#chapter-6"><span class="h-ch">Ch. 06</span><span class="h-title">Listen anywhere</span><span class="h-time">0:58</span></a></li>
+    <li><a href="#chapter-6"><span class="h-ch">Ch. 06</span><span class="h-title">Listen anywhere</span><span class="h-time">0:56</span></a></li>
     <li><a href="#chapter-7"><span class="h-ch">Ch. 07</span><span class="h-title">Honest audio</span><span class="h-time">1:12</span></a></li>
-    <li><a href="#fence"><span class="h-ch"></span><span class="h-title">Is it for you?</span><span class="h-time">1:14</span></a></li>
+    <li><a href="#fence"><span class="h-ch"></span><span class="h-title">Is it for you?</span><span class="h-time">1:15</span></a></li>
     <li><a href="#faq"><span class="h-ch"></span><span class="h-title">Questions</span><span class="h-time">3:32</span></a></li>
   </ol>
 </nav>
@@ -233,8 +242,8 @@ p, li, dd { text-wrap: pretty; }
         <p>Download a book from your server and its row shows the progress, then reads <strong>Offline</strong> once the book will play without a connection. The rest is just your library — calm, current, and exactly where you left it.</p>
       </div>
       <figure class="h-exhibit l-figure">
-        <picture><source srcset="/assets/screens/bookshelf.webp" type="image/webp"><img src="/assets/screens/bookshelf.png" loading="lazy" decoding="async" width="750" height="1334" alt="Meringo Listen Bookshelf — 'In progress (3)' and 'Recently added (4)' shelves listing The Wandering Engineer, Letters from the Lighthouse, and The Cartographer's Hand"></picture>
-        <figcaption class="h-stamp">The bookshelf, captured on a FiiO M21 from a pre-release build.</figcaption>
+        <picture><source srcset="/assets/screens/bookshelf.webp" type="image/webp"><img src="/assets/screens/bookshelf.png" loading="lazy" decoding="async" width="750" height="1392" alt="Meringo Listen’s bookshelf: three books in progress, The Adventures of Sherlock Holmes, Dracula and The Phantom of the Opera, above the recently added ones, each with its cover and a progress line"></picture>
+        <figcaption class="h-stamp">The bookshelf, captured on a FiiO M21. The covers are in the public domain.</figcaption>
       </figure>
     </div>
   </div>
@@ -248,11 +257,11 @@ p, li, dd { text-wrap: pretty; }
     <div class="l-spread">
       <div class="h-prose">
         <p>A premium, paid native Android client for <strong>Audiobookshelf</strong>, built in Compose with no web-shell seams. Real two-way position sync. Real offline downloads. <strong>Multi-library.</strong> And when you open a book in the app and another device has got a minute or more further — <em>“your Audiobookshelf server is ahead of this device by 35&nbsp;min”</em> — you choose which place to keep.</p>
-        <p>Your bearer token is stored encrypted in the Android Keystore, and your device talks <strong>straight to your server</strong> — nothing proxies through us.</p>
+        <p>Your bearer token is stored encrypted in the Android Keystore, and your device talks <strong>straight to your server</strong> — nothing proxies through Meringo Labs.</p>
       </div>
       <figure class="h-exhibit l-figure">
-        <picture><source srcset="/assets/screens/abs_servers.webp" type="image/webp"><img src="/assets/screens/abs_servers.png" loading="lazy" decoding="async" width="750" height="576" alt="Meringo Listen — the Audiobookshelf servers screen with an Add a server button"></picture>
-        <figcaption class="h-stamp">The top of the servers screen, captured on a FiiO M21 from a pre-release build.</figcaption>
+        <picture><source srcset="/assets/screens/abs_download.webp" type="image/webp"><img src="/assets/screens/abs_download.png" loading="lazy" decoding="async" width="750" height="670" alt="Meringo Listen’s bookshelf with one book’s menu open: Mark finished, Download for offline, Remove from library. Another book is marked Offline"></picture>
+        <figcaption class="h-stamp">A server book’s menu on the bookshelf, captured on a FiiO M21.</figcaption>
       </figure>
     </div>
   </div>
@@ -273,8 +282,8 @@ p, li, dd { text-wrap: pretty; }
         <p>Want the controls, not just the presets? The <strong>Workbench</strong> gives you all ten bands by hand, with a live curve. Paste an <strong>AutoEQ</strong> profile and Meringo Listen maps it onto the cascade. A hand-tuned curve isn’t saved: it lasts until you pick a preset or close the app.</p>
       </div>
       <figure class="h-exhibit l-figure">
-        <picture><source srcset="/assets/screens/eq_workbench.webp" type="image/webp"><img src="/assets/screens/eq_workbench.png" loading="lazy" decoding="async" width="750" height="1334" alt="Meringo Listen EQ Workbench — a 10-band voice equaliser (31 Hz to 16 kHz) with sliders and a reset control"></picture>
-        <figcaption class="h-stamp">The Workbench, captured on a FiiO M21 from a pre-release build.</figcaption>
+        <picture><source srcset="/assets/screens/eq_workbench.webp" type="image/webp"><img src="/assets/screens/eq_workbench.png" loading="lazy" decoding="async" width="750" height="1569" alt="Meringo Listen’s Voice EQ Workbench on the Subway preset: ten sliders from 80 Hz to 14 kHz, and a Reset button"></picture>
+        <figcaption class="h-stamp">The Workbench on the Subway preset, captured on a FiiO M21.</figcaption>
       </figure>
     </div>
   </div>
@@ -315,8 +324,8 @@ p, li, dd { text-wrap: pretty; }
         <p>Drift off with the <strong>Sleep Mode</strong> envelope — a gentle fade that can wait for the end of the chapter, and a screen that dims as a timed countdown runs out — that never nags. Drop a <strong>bookmark</strong> on a passage worth keeping; it stays on your device. <strong>Android Auto</strong> and chapter-aware Bluetooth controls come along for the drive.</p>
       </div>
       <figure class="h-exhibit l-figure">
-        <picture><source srcset="/assets/screens/bookmarks.webp" type="image/webp"><img src="/assets/screens/bookmarks.png" loading="lazy" decoding="async" width="750" height="1334" alt="Meringo Listen bookmarks sheet — 'Add bookmark here, saves at 0:45', with a note that bookmarks stay on this device with no cloud round-trip"></picture>
-        <figcaption class="h-stamp">The bookmarks sheet, captured on a FiiO M21 from a pre-release build.</figcaption>
+        <picture><source srcset="/assets/screens/bookmarks.webp" type="image/webp"><img src="/assets/screens/bookmarks.png" loading="lazy" decoding="async" width="750" height="992" alt="Meringo Listen’s bookmarks sheet: Add bookmark here, saves at 7:31:22, with a note that bookmarks stay on this device"></picture>
+        <figcaption class="h-stamp">The bookmarks sheet, captured on an Android emulator.</figcaption>
       </figure>
     </div>
   </div>
@@ -333,12 +342,12 @@ p, li, dd { text-wrap: pretty; }
         <p>For most audiobooks this is a quiet detail. For the listener who imported a <strong>24-bit / 96&nbsp;kHz</strong> audio-drama production, it’s the whole point — the same honest engine, and the same route badge, that ships in Meringo, the sister music player.</p>
       </div>
       <figure class="h-exhibit l-figure">
-        <picture><source srcset="/assets/screens/route_badge.webp" type="image/webp"><img src="/assets/screens/route_badge.png" loading="lazy" decoding="async" width="750" height="1334" alt="Meringo Listen Now Listening controls — the Speed / Sleep / Voice EQ pill row and the route badge reading 'BIT-EXACT — engine passing bytes through verbatim'"></picture>
-        <figcaption class="h-stamp">The route badge, captured on a FiiO M21 from a pre-release build.</figcaption>
+        <picture><source srcset="/assets/screens/route_badge.webp" type="image/webp"><img src="/assets/screens/route_badge.png" loading="lazy" decoding="async" width="750" height="903" alt="The player’s controls in Meringo Listen, with buttons for speed, sleep and voice EQ, and the route badge reading BIT-EXACT, engine passing bytes through verbatim"></picture>
+        <figcaption class="h-stamp">The route badge under the player’s controls, captured on a FiiO M21.</figcaption>
       </figure>
     </div>
     <div class="h-prose" id="verify">
-      <h3 class="h-h3">Don’t take our word. Read the diagnostics.</h3>
+      <h3 class="h-h3">Don’t take my word. Read the diagnostics.</h3>
       <p>A built-in Diagnostics screen lays out the exact playback chain — sample rate, bit depth, output route, focus state — ready to screenshot for a forum post. The claims on this page are the claims the app makes about itself, on your device.</p>
     </div>
     <dl class="h-exhibit l-readout" aria-label="Diagnostics readout">
@@ -356,7 +365,7 @@ p, li, dd { text-wrap: pretty; }
 <section class="h-chapter l-chapter" id="fence">
   <div class="h-wrap">
     <h2 class="h-h2">Is Meringo Listen for you?</h2>
-    <p class="h-lead">We’d rather you read this and bounce than download and refund.</p>
+    <p class="h-lead">I’d rather you read this and bounce than download and refund.</p>
     <div class="l-fence-lists">
       <div>
         <h3 class="h-h3">Built for you if…</h3>
@@ -372,7 +381,7 @@ p, li, dd { text-wrap: pretty; }
       <div>
         <h3 class="h-h3">Not for you if…</h3>
         <ul class="l-list">
-          <li>You primarily listen to <strong>Audible</strong> — AAX is DRM and we don’t decode it. Ever.</li>
+          <li>You primarily listen to <strong>Audible</strong> — AAX is DRM and Meringo Listen doesn’t decode it. Ever.</li>
           <li>You want a <strong>catalog or a subscription</strong> to discover books in. There isn’t one.</li>
           <li>You need <strong>Dropbox, Google Drive, or OneDrive</strong> sources. Server or local files only.</li>
           <li>You’re an <strong>F-Droid purist</strong> who won’t pay for closed-source. (Try Voice — it’s great.)</li>
@@ -424,7 +433,7 @@ p, li, dd { text-wrap: pretty; }
     </details>
     <details class="h-details">
       <summary>Is this the official Audiobookshelf app?</summary>
-      <p>No. Meringo Listen is an independent third-party client and is not affiliated with or endorsed by the Audiobookshelf project. The official client is free and will keep existing; this is a paid, native-Compose alternative for listeners who want a premium client. Your device talks directly to your server — nothing proxies through us.</p>
+      <p>No. Meringo Listen is an independent third-party client and is not affiliated with or endorsed by the Audiobookshelf project. The official client is free and will keep existing; this is a paid, native-Compose alternative for listeners who want a premium client. Your device talks directly to your server — nothing proxies through Meringo Labs.</p>
     </details>
     <details class="h-details">
       <summary>Can I stream from Dropbox, Google Drive, or OneDrive?</summary>
@@ -472,6 +481,9 @@ p, li, dd { text-wrap: pretty; }
     <h3 class="h-h3">The short version</h3>
     <p>Meringo Listen is built local-first. It has <strong>no analytics, no ads, and no engagement tracking</strong> beyond Sentry’s count of crash-free sessions, and that only while crash reports are on. The only data that ever leaves your device is (1) traffic to the Audiobookshelf server you choose to connect, (2) optional crash reports and their session records, which are off by default, and (3) what Google Play’s billing library exchanges with Google: it checks your purchase each time the app starts, handles buying and restoring it, and sends technical records about the phone. We never see your books, your listening, or your identity.</p>
 
+    <details class="h-details l-fold">
+    <summary>Read the full policy</summary>
+    <div>
     <h3 class="h-h3">Your audiobooks &amp; local files</h3>
     <p>When you add a folder, Android’s Storage Access Framework grants Meringo Listen read access to <strong>only that folder</strong>. Your audio never leaves the device — there is no upload, no scan sent anywhere, no cover-art lookup that transmits your files.</p>
 
@@ -496,6 +508,8 @@ p, li, dd { text-wrap: pretty; }
 
     <h3 class="h-h3">Open-source notice</h3>
     <p>Meringo Listen bundles a Meringo-built FFmpeg derivative (libavcodec, libavutil, libswresample) under the GNU LGPL v2.1 or later. Build configuration, version, license texts, and a written offer for the source are available in the app under Settings → Open-Source Licenses, or by emailing <a href="mailto:support@meringo.app">support@meringo.app</a>.</p>
+    </div>
+    </details>
   </div>
 </section>
 
@@ -506,8 +520,11 @@ p, li, dd { text-wrap: pretty; }
     <p class="h-meta">Last updated 2026-06-01 · Meringo Labs LLC</p>
 
     <h3 class="h-h3">The license</h3>
-    <p>Meringo Listen is offered as a <strong>14-day free trial of the full app</strong>, followed by a one-time <strong>$14.99</strong> purchase that grants a perpetual, personal licence to use the app. There is no subscription. If you reinstall or change devices, your purchase restores against the Google account you bought with.</p>
+    <p>Meringo Listen is offered as a <strong>14-day free trial of the full app</strong>, followed by a one-time <strong>$14.99</strong> purchase that grants a perpetual, personal license to use the app. There is no subscription. If you reinstall or change devices, your purchase restores against the Google account you bought with.</p>
 
+    <details class="h-details l-fold">
+    <summary>Read the full terms</summary>
+    <div>
     <h3 class="h-h3">Refunds</h3>
     <p>Purchases are processed by Google Play and are subject to Google Play’s refund policy. For anything Google’s flow doesn’t cover, write to <a href="mailto:support@meringo.app">support@meringo.app</a> — a fair outcome matters more than a sale.</p>
 
@@ -516,6 +533,8 @@ p, li, dd { text-wrap: pretty; }
 
     <h3 class="h-h3">As-is</h3>
     <p>The software is provided “as is,” without warranties of any kind to the fullest extent permitted by law. Meringo Labs LLC is not liable for indirect or consequential damages arising from its use.</p>
+    </div>
+    </details>
   </div>
 </section>
 
@@ -525,8 +544,13 @@ p, li, dd { text-wrap: pretty; }
     <h2 class="h-h2">Legal Notice</h2>
     <p class="h-meta">Meringo Labs LLC · Erie County, New York, USA · support@meringo.app</p>
 
+    <details class="h-details l-fold">
+    <summary>Read the trademark notice</summary>
+    <div>
     <h3 class="h-h3">Trademarks</h3>
     <p>Meringo Listen is a trademark of Meringo Labs LLC. Audiobookshelf is a trademark of its respective owner; Meringo Listen is a third-party client and is not affiliated with or endorsed by the Audiobookshelf project. Audible is a trademark of Audible, Inc.; Meringo Listen does not support Audible AAX files. FiiO, HiBy, iBasso, and Shanling are trademarks of their respective owners. Narrator and publisher names appearing within the app are the trademarks of their respective owners and are used in a nominative-fair-use capacity for the purpose of identifying audiobook metadata.</p>
+    </div>
+    </details>
   </div>
 </section>
 
